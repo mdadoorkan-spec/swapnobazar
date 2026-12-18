@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7ef" />
+    <meta name="description" content="স্বপ্নের বাজার — নিত্যপ্রয়োজনীয় বাজার বেছে নিন, কার্টে যোগ করুন, অর্ডার পাঠিয়ে দিন সামাজিক মাধ্যমে।" />
+    <meta name="keywords" content="স্বপ্নের বাজার, অনলাইন বাজার, অনলাইন মুদি দোকান, নিত্যপ্রয়োজনীয় পণ্য, মুদি পণ্য" />
+    <meta name="application-name" content="স্বপ্নের বাজার" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <title>স্বপ্নের বাজার — আপনার প্রতিদিনের বাজার</title>
+    <link rel="icon" href="/swapno-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="topline">
+      <span class="topline-dot" aria-hidden="true"></span>
+      <p>আপনার প্রতিদিনের বাজার, এবার আরও সহজে</p>
+      <span class="topline-right">নিত্যপ্রয়োজন · সহজে অর্ডার</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="স্বপ্নের বাজার হোম">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none"><path d="M8 17.5h28l-2.2 19H10.2L8 17.5Z" fill="currentColor"/><path d="M15 18v-3.2a7 7 0 0 1 14 0V18" stroke="#FBF8ED" stroke-width="2.6" stroke-linecap="round"/><path d="M22 26c-5.4-4.6-9.2 3.4 0 8.2 9.2-4.8 5.4-12.8 0-8.2Z" fill="#F3C75A"/><path d="M22 28.4v3.8" stroke="#4C6541" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>স্বপ্নের বাজার</strong><small>আপনার আপন বাজার</small></span>
+      </a>
+      <nav class="main-nav" aria-label="প্রধান নেভিগেশন">
+        <a href="#shop">পণ্য দেখুন</a>
+        <a href="#how-to-order">অর্ডার করার নিয়ম</a>
+      </nav>
+      <button class="install-app-button" id="install-app" type="button" aria-haspopup="dialog"><span aria-hidden="true">↓</span><span>অ্যাপ ইনস্টল</span></button>
+      <a class="admin-link" href="/admin"><span aria-hidden="true">▦</span> অর্ডার ম্যানেজ করুন</a>
+      <a class="header-cart" href="#cart" aria-label="কার্টে যান"><span class="cart-bag" aria-hidden="true">▱</span><span>আমার কার্ট</span><b id="header-count">০</b></a>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-star">✳</span> আপনার পছন্দ, আপনার বাজার</div>
+          <h1 id="hero-title">বাজার হোক<br /><em>স্বপ্নের মতো</em> সহজ।</h1>
+          <p>পছন্দের নিত্যপ্রয়োজনীয় জিনিস কার্টে রাখুন, তারপর অর্ডারটি পাঠিয়ে দিন আপনার পছন্দের সামাজিক মাধ্যমে।</p>
+          <a class="primary-link" href="#shop">বাজার শুরু করুন <span aria-hidden="true">↘</span></a>
+          <div class="hero-note"><span class="note-check">✓</span> সহজে পছন্দ · সহজে অর্ডার</div>
+        </div>
+        <div class="hero-art" aria-label="বাজারের পণ্যের রঙিন চিত্র">
+          <div class="sun-disc"></div>
+          <div class="hero-sticker sticker-one"><span>🥬</span><small>টাটকা সবজি</small></div>
+          <div class="hero-sticker sticker-two"><span>🍅</span><small>রোজকার পছন্দ</small></div>
+          <div class="market-basket"><div class="basket-handle"></div><div class="basket-rim"></div><div class="basket-body"><span>🥕</span><span>🥖</span><span>🍋</span><span>🥑</span></div><div class="basket-weave"></div></div>
+          <div class="hero-sparkle sparkle-a">✳</div><div class="hero-sparkle sparkle-b">✦</div>
+          <div class="hero-caption"><b>ভালোবাসার বাজার</b><span>আপনার ঘরের জন্য</span></div>
+        </div>
+      </section>
+
+      <section class="benefit-strip" aria-label="কেনাকাটার সুবিধা">
+        <div><span class="benefit-icon">⌕</span><span><b>খুঁজে নিন</b><small>পছন্দের পণ্য</small></span></div>
+        <i></i>
+        <div><span class="benefit-icon">＋</span><span><b>কার্টে রাখুন</b><small>পরিমাণ বেছে নিন</small></span></div>
+        <i></i>
+        <div><span class="benefit-icon">↗</span><span><b>অর্ডার পাঠান</b><small>সামাজিক মাধ্যমে</small></span></div>
+      </section>
+
+      <section class="shop-section" id="shop" aria-labelledby="shop-title">
+        <div class="shop-intro">
+          <div>
+            <div class="section-kicker">ঘরের প্রয়োজনীয় সব</div>
+            <h2 id="shop-title">আজ কী লাগবে?</h2>
+            <p>পছন্দের পণ্য খুঁজে নিয়ে কার্টে যোগ করুন।</p>
+          </div>
+          <div class="sample-price-note"><span>i</span><span>কিছু পণ্যের দাম ও একক দোকান থেকে নিশ্চিত করুন।</span></div>
+        </div>
+
+        <div class="shop-layout">
+          <div class="catalog-column">
+            <label class="search-box" for="product-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.5 15.5 4.2 4.2"/></svg>
+              <input id="product-search" type="search" placeholder="পণ্য খুঁজুন… যেমন চাল, ডিম" autocomplete="off" />
+              <kbd>⌘ K</kbd>
+            </label>
+            <div class="category-row" id="category-list" role="group" aria-label="পণ্যের ধরন"></div>
+            <div class="catalog-meta"><span id="result-count">পণ্য দেখানো হচ্ছে</span><span class="meta-leaf">✳</span></div>
+            <div class="product-grid" id="product-grid" aria-live="polite"></div>
+            <div class="empty-results" id="empty-results" hidden><span>⌕</span><b>পণ্যটি খুঁজে পাওয়া যায়নি</b><small>অন্য নামে বা অন্য বিভাগে খুঁজে দেখুন।</small></div>
+          </div>
+
+          <aside class="cart-panel" id="cart" aria-labelledby="cart-title">
+            <div class="cart-head"><div><div class="cart-label">আপনার পছন্দ</div><h3 id="cart-title">বাজারের ব্যাগ <span id="cart-count-pill">০</span></h3></div><span class="cart-doodle" aria-hidden="true">✳</span></div>
+            <div class="cart-items" id="cart-items"></div>
+            <div class="cart-empty" id="cart-empty"><span class="empty-bag" aria-hidden="true">🧺</span><b>আপনার ব্যাগ এখনো খালি</b><small>পছন্দের পণ্যে “কার্টে যোগ” চাপুন।</small></div>
+            <div class="cart-summary" id="cart-summary" hidden>
+              <div class="summary-line"><span>পণ্যের মোট</span><b id="subtotal">৳ ০</b></div>
+              <div class="summary-line muted"><span>ডেলিভারি / অন্যান্য</span><small>চ্যাটে নিশ্চিত হবে</small></div>
+              <div class="summary-total"><span>সর্বমোট</span><strong id="total">৳ ০</strong></div>
+              <p class="cart-hint">অর্ডার জমা দিতে নাম, মোবাইল নম্বর ও ডেলিভারির লোকেশন দিন।</p>
+              <button class="whatsapp-button" id="whatsapp-order" type="button"><span class="wa-icon" aria-hidden="true">◔</span> WhatsApp-এ অর্ডার দিন <span class="button-arrow">↗</span></button>
+              <button class="share-button" id="share-order" type="button"><span aria-hidden="true">↗</span> অন্য অ্যাপে অর্ডার দিন</button>
+              <button class="clear-cart" id="clear-cart" type="button">কার্ট খালি করুন</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="order-guide" id="how-to-order">
+        <div class="guide-heading"><span>৩টি সহজ ধাপ</span><h2>অর্ডার পাঠাবেন যেভাবে</h2></div>
+        <div class="guide-steps">
+          <div class="guide-step"><b class="step-number">০১</b><div class="step-icon">🛍️</div><h3>পণ্য বেছে নিন</h3><p>পণ্যের পরিমাণ ঠিক করে কার্টে যোগ করুন।</p></div>
+          <div class="step-stepper" aria-hidden="true">··········›</div>
+          <div class="guide-step"><b class="step-number">০২</b><div class="step-icon">🧾</div><h3>অর্ডার জমা দিন</h3><p>নাম, মোবাইল ও ডেলিভারির লোকেশন দিন।</p></div>
+          <div class="step-stepper" aria-hidden="true">··········›</div>
+          <div class="guide-step"><b class="step-number">০৩</b><div class="step-icon">💬</div><h3>চ্যাটে পাঠিয়ে দিন</h3><p>WhatsApp বা অন্য অ্যাপে অর্ডার শেয়ার করুন।</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M8 17.5h28l-2.2 19H10.2L8 17.5Z" fill="currentColor"/><path d="M15 18v-3.2a7 7 0 0 1 14 0V18" stroke="#FBF8ED" stroke-width="2.6" stroke-linecap="round"/><path d="M22 26c-5.4-4.6-9.2 3.4 0 8.2 9.2-4.8 5.4-12.8 0-8.2Z" fill="#F3C75A"/><path d="M22 28.4v3.8" stroke="#4C6541" stroke-width="1.3" stroke-linecap="round"/></svg></span><span class="brand-copy"><strong>স্বপ্নের বাজার</strong><small>আপনার আপন বাজার</small></span></a>
+      <p>আপনার প্রতিদিনের বাজার, আপনার মতো করে।</p><a href="#shop">পণ্য দেখুন ↑</a>
+    </footer>
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <div class="checkout-card">
+        <button class="dialog-close" id="checkout-close" type="button" aria-label="বন্ধ করুন">×</button>
+        <div class="checkout-kicker">স্বপ্নের বাজার</div>
+        <h2 id="checkout-title">অর্ডার জমা দিন</h2>
+        <p class="checkout-intro">আপনার তথ্য দিয়ে অর্ডারটি জমা দিন। এরপর WhatsApp-এ +880 1973-372077 নম্বরে অর্ডারের বার্তা খুলবে—পাঠাতে WhatsApp-এ Send চাপুন।</p>
+        <form id="checkout-form">
+          <div id="checkout-fields">
+            <label class="form-field">আপনার নাম <span>*</span><input id="customer-name" name="customerName" autocomplete="name" maxlength="120" required /></label>
+            <label class="form-field">মোবাইল নম্বর <span>*</span><input id="customer-phone" name="customerPhone" type="tel" autocomplete="tel" maxlength="40" placeholder="যে নম্বরে যোগাযোগ করা যাবে" required /></label>
+            <label class="form-field">ডেলিভারির লোকেশন <span>*</span><textarea id="delivery-location" name="address" autocomplete="street-address" maxlength="350" rows="2" placeholder="বাড়ি, সড়ক, এলাকা বা কাছের পরিচিত স্থান" required></textarea></label>
+            <button class="location-button" id="use-live-location" type="button"><span aria-hidden="true">⌖</span> আমার বর্তমান অবস্থান ব্যবহার করুন</button>
+            <p class="location-status" id="location-status" role="status">লাইভ লোকেশন নিতে বোতাম চাপুন; ব্রাউজার অনুমতি চাইবে।</p>
+            <iframe class="location-map" id="location-map" title="আপনার নির্বাচিত ডেলিভারি লোকেশনের মানচিত্র" loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
+            <a class="location-map-link" id="location-map-link" target="_blank" rel="noopener noreferrer" hidden>মানচিত্রে লোকেশন খুলুন ↗</a>
+            <input id="customer-latitude" name="latitude" type="hidden" />
+            <input id="customer-longitude" name="longitude" type="hidden" />
+            <label class="form-field">অতিরিক্ত নোট <small>ঐচ্ছিক</small><textarea name="note" maxlength="1000" rows="2" placeholder="পছন্দ, বিকল্প বা অন্যান্য তথ্য"></textarea></label>
+            <p class="privacy-note">আপনার নাম, নম্বর, ঠিকানা ও অর্ডার দোকানের অর্ডার ব্যবস্থাপনায় সংরক্ষিত হবে।</p>
+            <p class="checkout-error" id="checkout-error" role="alert"></p>
+            <button class="whatsapp-button submit-order" id="submit-order" type="submit">অর্ডার জমা দিন</button>
+          </div>
+          <div class="checkout-success" id="checkout-success" hidden>
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <h3>অর্ডার তালিকাভুক্ত হয়েছে</h3>
+            <p>অর্ডার নম্বর <strong id="submitted-order-code"></strong>। দোকান নিশ্চিত করার পর চূড়ান্ত দাম ও অন্যান্য তথ্য জানাবে।</p>
+            <button class="whatsapp-button" id="share-success-whatsapp" type="button">+880 1973-372077 নম্বরে WhatsApp বার্তা খুলুন ↗</button>
+            <button class="share-button" id="share-success-more" type="button">অন্য অ্যাপে শেয়ার করুন ↗</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    <dialog class="install-help-dialog" id="install-help-dialog" aria-labelledby="install-help-title">
+      <div class="install-help-card">
+        <button class="dialog-close" id="install-help-close" type="button" aria-label="বন্ধ করুন">×</button>
+        <div class="checkout-kicker">স্বপ্নের বাজার</div>
+        <h2 id="install-help-title">ফোনে অ্যাপটি যোগ করুন</h2>
+        <p>ব্রাউজার থেকে ইনস্টল নিশ্চিত করতে হবে—ওয়েবসাইট নিজে থেকে APK ডাউনলোড বা ইনস্টল করতে পারে না।</p>
+        <ol>
+          <li><b>Android:</b> Chrome-এর ⋮ মেনু খুলে “Install app” বা “Add to Home screen” চাপুন।</li>
+          <li><b>iPhone:</b> Safari-তে Share বোতাম চাপুন, তারপর “Add to Home Screen” বেছে নিন।</li>
+        </ol>
+        <button class="install-help-done" id="install-help-done" type="button">বুঝেছি</button>
+      </div>
+    </dialog>
+    <div class="mobile-cart-dock" id="mobile-cart-dock" hidden><button type="button" id="jump-to-cart"><span class="dock-bag">🛍️</span><span><b id="dock-count">০টি পণ্য</b><small id="dock-total">৳ ০</small></span><strong>কার্ট দেখুন <span>→</span></strong></button></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <noscript>এই দোকানটি ব্যবহার করতে JavaScript চালু করুন।</noscript>
+  </body>
+</html>

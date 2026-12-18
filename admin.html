@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7ef" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>অর্ডার ম্যানেজমেন্ট — স্বপ্নের বাজার</title>
+    <link rel="icon" href="/swapno-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script src="/admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <header class="admin-header">
+      <a class="admin-brand" href="/">
+        <span class="admin-mark" aria-hidden="true">🧺</span>
+        <span><strong>স্বপ্নের বাজার</strong><small>অর্ডার ম্যানেজমেন্ট</small></span>
+      </a>
+      <div class="admin-header-actions">
+        <span id="signed-in-user" class="signed-in-user" hidden></span>
+        <a class="back-to-shop" href="/">দোকানে ফিরুন ↗</a>
+        <button class="logout-button" id="logout-button" type="button" hidden>সাইন আউট</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="login-panel" id="login-panel" hidden>
+        <div class="login-symbol" aria-hidden="true">▦</div>
+        <p class="admin-kicker">দোকান পরিচালনা</p>
+        <h1>অর্ডারগুলো এক জায়গায়</h1>
+        <p class="login-description">অর্ডার দেখতে আপনার অনুমোদিত Manus অ্যাকাউন্ট দিয়ে সাইন ইন করুন।</p>
+        <p class="login-message" id="login-message" role="status"></p>
+        <button class="login-button" id="login-button" type="button">Manus অ্যাকাউন্ট দিয়ে সাইন ইন করুন <span>↗</span></button>
+        <small>শুধু দোকান-মালিকের অনুমোদিত অ্যাকাউন্ট এই ড্যাশবোর্ড দেখতে পারবে।</small>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <div class="dashboard-heading">
+          <div><p class="admin-kicker">আজকের দোকান</p><h1>অর্ডার ব্যবস্থাপনা</h1><p>ওয়েবসাইটের অর্ডার দেখুন, অবস্থা আপডেট করুন, আর সোশ্যাল মিডিয়ার অর্ডার হাতে যোগ করুন।</p></div>
+          <button class="manual-order-button" id="open-manual-order" type="button"><span>＋</span> সোশ্যাল অর্ডার যোগ করুন</button>
+        </div>
+        <div class="dashboard-notice"><span aria-hidden="true">i</span><p>WhatsApp বা অন্য সোশ্যাল ইনবক্সের বার্তা এখানে নিজে থেকে আসে না—সেগুলো “সোশ্যাল অর্ডার যোগ করুন” দিয়ে নথিভুক্ত করুন।</p></div>
+        <section class="catalog-management" aria-labelledby="catalog-title">
+          <div class="catalog-heading">
+            <div><p class="admin-kicker">পণ্য ও ইনভেন্টরি</p><h2 id="catalog-title">পণ্যের তালিকা</h2><small id="catalog-summary">ক্যাটালগ লোড হচ্ছে…</small></div>
+            <div class="catalog-toolbar">
+              <label class="catalog-upload">CSV / JSON আপলোড<input id="product-file" type="file" accept=".csv,.json,text/csv,application/json" /></label>
+              <a class="catalog-action" href="/product-import-template.csv" download>CSV নমুনা</a>
+              <button class="catalog-action" id="download-catalog" type="button">ক্যাটালগ JSON</button>
+              <button class="catalog-action" id="refresh-catalog" type="button" aria-label="ক্যাটালগ রিফ্রেশ">↻</button>
+            </div>
+          </div>
+          <p class="catalog-help">ফাইল বাছার পর আমদানির আগে প্রতিটি সারির নাম, একক, শ্রেণি, দাম ও ছবির URL পরীক্ষা/সম্পাদনা করুন। পণ্যের ছবি খুঁজতে Google Images খুলে সরাসরি HTTPS ছবির URL দিন; অন্য দোকানের দাম বা একক অনুমান করবেন না।</p>
+          <p class="catalog-message" id="catalog-message" role="status"></p>
+          <section class="import-preview" id="import-preview" aria-label="পণ্য আমদানির পূর্বরূপ" hidden>
+            <div class="preview-heading"><div><b id="import-preview-count">আমদানির পূর্বরূপ</b><small>শুধু এই ফাইলে থাকা পণ্য যোগ/আপডেট হবে; বাদ পড়া পণ্য অপরিবর্তিত থাকবে।</small></div><div><button class="catalog-action" id="cancel-import" type="button">বাতিল</button><button class="import-confirm" id="confirm-import" type="button">ক্যাটালগে যোগ করুন</button></div></div>
+            <div class="import-preview-list" id="product-import-preview"></div>
+          </section>
+          <datalist id="catalog-categories"></datalist>
+          <section class="catalog-posts" aria-labelledby="catalog-posts-title">
+            <div class="catalog-posts-toolbar"><div><h3 id="catalog-posts-title">পোস্ট করা পণ্য পরিচালনা</h3><small id="catalog-list-summary">ক্যাটালগ লোড হচ্ছে…</small></div><label class="catalog-search" for="catalog-search"><span aria-hidden="true">⌕</span><input id="catalog-search" type="search" placeholder="পণ্যের নাম, শ্রেণি বা একক খুঁজুন" autocomplete="off" /></label></div>
+            <div class="catalog-product-list" id="catalog-product-list" aria-live="polite"></div>
+          </section>
+        </section>
+        <section class="manual-product-panel" aria-labelledby="manual-product-title">
+          <div class="manual-product-heading"><div><p class="admin-kicker">একটি পণ্য সরাসরি যোগ করুন</p><h2 id="manual-product-title">নতুন পণ্য পোস্ট করুন</h2><p>ছবি ও পণ্যের তথ্য যোগ করলে পণ্যটি দোকানের ক্যাটালগে দেখা যাবে।</p></div></div>
+          <form id="manual-product-form" class="manual-product-form" enctype="multipart/form-data">
+            <div class="product-entry-fields">
+              <label class="admin-field">পণ্যের নাম <span>*</span><input name="name" type="text" maxlength="120" required autocomplete="off" /></label>
+              <label class="admin-field">শ্রেণি <span>*</span><input name="category" type="text" maxlength="100" list="catalog-categories" required autocomplete="off" /></label>
+              <label class="admin-field">একক / প্যাক সাইজ <span>*</span><input name="unit" type="text" maxlength="100" required placeholder="যেমন: ১ কেজি" /></label>
+              <label class="admin-field">দাম (৳) <small>ঐচ্ছিক; নিশ্চিত না হলে খালি রাখুন</small><input name="price" type="number" min="0" max="1000000000" step="0.01" placeholder="দাম জানতে" /></label>
+            </div>
+            <label class="admin-field product-photo-field">পণ্যের ছবি <span>*</span><input id="new-product-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required /><small>JPG, PNG বা WebP · সর্বোচ্চ ৫ MB</small></label>
+            <div class="manual-product-image-preview" id="new-product-image-preview" hidden><img id="new-product-preview-image" alt="" /><div class="manual-product-image-copy"><b>ছবির পূর্বরূপ</b><small id="new-product-preview-name"></small></div></div>
+            <p class="catalog-message product-form-message" id="new-product-message" role="status"></p>
+            <button class="manual-order-button full-width" id="publish-product" type="submit">নতুন পণ্য পোস্ট করুন</button>
+          </form>
+        </section>
+        <div class="stats-row" id="status-filters" aria-label="অর্ডারের অবস্থা অনুযায়ী ছাঁকুন">
+          <button class="stat-card active" type="button" data-status="all"><small>সব অর্ডার</small><strong data-count="all">০</strong></button>
+          <button class="stat-card" type="button" data-status="new"><small>নতুন</small><strong data-count="new">০</strong></button>
+          <button class="stat-card" type="button" data-status="confirmed"><small>নিশ্চিত</small><strong data-count="confirmed">০</strong></button>
+          <button class="stat-card" type="button" data-status="packing"><small>প্রস্তুত হচ্ছে</small><strong data-count="packing">০</strong></button>
+          <button class="stat-card" type="button" data-status="ready"><small>প্রস্তুত</small><strong data-count="ready">০</strong></button>
+          <button class="stat-card" type="button" data-status="completed"><small>সম্পন্ন</small><strong data-count="completed">০</strong></button>
+          <button class="stat-card" type="button" data-status="cancelled"><small>বাতিল</small><strong data-count="cancelled">০</strong></button>
+        </div>
+        <section class="orders-panel" aria-labelledby="orders-title">
+          <div class="orders-toolbar">
+            <div><h2 id="orders-title">অর্ডারের তালিকা</h2><span id="list-caption">সর্বশেষ অর্ডার আগে</span></div>
+            <label class="order-search" for="order-search"><span aria-hidden="true">⌕</span><input id="order-search" type="search" placeholder="নাম, নম্বর বা অর্ডার নম্বর" autocomplete="off" /></label>
+            <button class="refresh-button" id="refresh-orders" type="button" aria-label="অর্ডার তালিকা রিফ্রেশ">↻</button>
+          </div>
+          <div class="table-scroll">
+            <table class="order-table">
+              <thead><tr><th>অর্ডার</th><th>ক্রেতা</th><th>মাধ্যম</th><th>পণ্য / তথ্য</th><th>মোট</th><th>সময়</th><th>অবস্থা</th></tr></thead>
+              <tbody id="order-rows"></tbody>
+            </table>
+          </div>
+          <div class="orders-empty" id="orders-empty" hidden><span aria-hidden="true">🗂️</span><b>এখনো কোনো অর্ডার নেই</b><small>ওয়েবসাইটের অর্ডার এখানে জমা হবে। সোশ্যাল অর্ডার হাতে যোগ করুন।</small></div>
+          <p class="orders-error" id="orders-error" role="alert"></p>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="admin-dialog" id="manual-order-dialog" aria-labelledby="manual-title">
+      <form id="manual-order-form" class="dialog-card">
+        <button class="dialog-close" id="close-manual-order" type="button" aria-label="বন্ধ করুন">×</button>
+        <p class="admin-kicker">WhatsApp · Messenger · ফোন</p>
+        <h2 id="manual-title">সোশ্যাল অর্ডার নথিভুক্ত করুন</h2>
+        <p class="dialog-description">ইনবক্সে পাওয়া অর্ডারের মূল বিবরণ এখানে লিখুন। গ্রাহককে সাইট থেকে আবার অর্ডার করতে হবে না।</p>
+        <label class="admin-field">ক্রেতার নাম <span>*</span><input name="customerName" maxlength="120" required /></label>
+        <label class="admin-field">মোবাইল নম্বর <span>*</span><input name="customerPhone" type="tel" maxlength="40" required /></label>
+        <label class="admin-field">অর্ডারের বিবরণ <span>*</span><textarea name="note" rows="4" maxlength="1500" placeholder="পণ্য, পরিমাণ, পছন্দ বা চ্যাটের সংক্ষিপ্ত বিবরণ" required></textarea></label>
+        <label class="admin-field">আনুমানিক পণ্যমূল্য <small>ঐচ্ছিক</small><input name="subtotal" type="number" min="0" max="10000000" step="0.01" placeholder="৳" /></label>
+        <label class="admin-field">ঠিকানা <small>ঐচ্ছিক</small><input name="address" maxlength="500" /></label>
+        <p class="dialog-error" id="manual-order-error" role="alert"></p>
+        <button class="manual-order-button full-width" id="save-manual-order" type="submit">অর্ডার সংরক্ষণ করুন</button>
+      </form>
+    </dialog>
+
+    <dialog class="admin-dialog" id="order-detail-dialog" aria-labelledby="detail-code">
+      <div class="dialog-card detail-card">
+        <button class="dialog-close" id="close-order-detail" type="button" aria-label="বন্ধ করুন">×</button>
+        <p class="admin-kicker">অর্ডারের বিস্তারিত</p>
+        <h2 id="detail-code"></h2>
+        <div class="detail-grid"><span>ক্রেতা</span><b id="detail-customer"></b><span>মোবাইল</span><b id="detail-phone"></b><span>ঠিকানা</span><b id="detail-address"></b><span>মাধ্যম</span><b id="detail-source"></b><span>জমা হয়েছে</span><b id="detail-date"></b><span>পণ্যের মোট</span><b id="detail-total"></b></div>
+        <h3>পণ্য</h3><ul id="detail-items" class="detail-items"></ul>
+        <div class="detail-note" id="detail-note" hidden></div>
+      </div>
+    </dialog>
+
+    <dialog class="admin-dialog product-edit-dialog" id="product-edit-dialog" aria-labelledby="product-edit-title">
+      <form id="product-edit-form" class="dialog-card" enctype="multipart/form-data">
+        <button class="dialog-close" id="close-product-edit" type="button" aria-label="বন্ধ করুন">×</button>
+        <p class="admin-kicker">ক্যাটালগে পোস্ট করা পণ্য</p>
+        <h2 id="product-edit-title">পণ্যের তথ্য সম্পাদনা</h2>
+        <p class="dialog-description">পরিবর্তন করলে দোকানের বর্তমান পণ্যতথ্য আপডেট হবে। আগের অর্ডারের পণ্যের বিবরণ অপরিবর্তিত থাকবে।</p>
+        <input name="productId" id="edit-product-id" type="hidden" />
+        <label class="admin-field">পণ্যের নাম <span>*</span><input name="name" id="edit-product-name" type="text" maxlength="120" required /></label>
+        <label class="admin-field">শ্রেণি <span>*</span><input name="category" id="edit-product-category" type="text" maxlength="100" list="catalog-categories" required /></label>
+        <label class="admin-field">একক / প্যাক সাইজ <span>*</span><input name="unit" id="edit-product-unit" type="text" maxlength="100" required /></label>
+        <label class="admin-field">দাম (৳) <small>দাম অজানা হলে খালি রাখুন</small><input name="price" id="edit-product-price" type="number" min="0" max="1000000000" step="0.01" /></label>
+        <label class="admin-field product-photo-field">নতুন ছবি <small>ঐচ্ছিক; নতুন ছবি না দিলে বর্তমান ছবিটি থাকবে</small><input id="edit-product-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" /><small>JPG, PNG বা WebP · সর্বোচ্চ ৫ MB</small></label>
+        <div class="manual-product-image-preview edit-product-image-preview" id="edit-product-image-preview" hidden><img id="edit-product-preview-image" alt="" /><div class="manual-product-image-copy"><b>ছবির পূর্বরূপ</b><small id="edit-product-preview-name"></small></div></div>
+        <p class="catalog-message product-form-message" id="edit-product-message" role="status"></p>
+        <div class="product-edit-actions"><button class="catalog-action" id="cancel-product-edit" type="button">বাতিল</button><button class="manual-order-button" id="save-product-edit" type="submit">পরিবর্তন সংরক্ষণ করুন</button></div>
+      </form>
+    </dialog>
+
+    <div class="admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
